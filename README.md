@@ -1220,8 +1220,10 @@ For more details, please refer to [the documentation](https://github.com/NVIDIA/
 vLLM officially supports EXAONE 4.0 models in the version of `0.10.0`. You can run the vLLM server by following command:
 
 ```bash
-vllm serve LGAI-EXAONE/EXAONE-4.0-32B --enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser deepseek_r1
+vllm serve LGAI-EXAONE/EXAONE-4.0-32B --enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser deepseek_v3
 ```
+
+The `deepseek_v3` reasoning parser follows `enable_thinking` in `chat_template_kwargs` (vLLM `0.14.0` or later). With `deepseek_r1`, a non-streaming request with reasoning off (the default) returns the answer as reasoning content and drops tool calls.
 
 For more details, please refer to [the vLLM documentation](https://docs.vllm.ai/en/stable/).
 
